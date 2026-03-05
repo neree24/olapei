@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pregunta importante</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+text-align:center;
+background:#ffd6e7;
+margin-top:100px;
+}
+
+h1{
+font-size:50px;
+padding:20px;
+}
+
+button{
+font-size:30px;
+padding:20px 40px;
+margin:20px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+}
+
+#si{
+background:#ff4d88;
+color:white;
+transition:0.2s;
+}
+
+#no{
+background:#cccccc;
+position:relative;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>¿Nos volvemos a hablar?<br>Y no como amigos 😛</h1>
+
+<button id="si" onclick="aceptar()">si</button>
+<button id="no" onclick="noClick()">no</button>
+
+<script>
+
+let tamaño = 30;
+let contador = 0;
+
+const frases = [
+"seguro?",
+"piensalo bien",
+"ultima oportunidad",
+"sino te hago cosquillas en la mano",
+"por extremoduro"
+];
+
+function aceptar(){
+document.body.innerHTML =
+"<h1>ya sabia yo, escribeme corazon de melon, juro no volver a meterme con tu musica de mierda</h1>";
+}
+
+function noClick(){
+
+let botonNo = document.getElementById("no");
+let botonSi = document.getElementById("si");
+
+if(contador < frases.length){
+botonNo.innerText = frases[contador];
+contador++;
+}
+
+tamaño += 6;
+botonSi.style.fontSize = tamaño + "px";
+botonSi.style.padding = (tamaño/2) + "px " + tamaño + "px";
+
+escapar();
+
+}
+
+function escapar(){
+
+let boton = document.getElementById("no");
+
+let x = Math.random() * (window.innerWidth - 150);
+let y = Math.random() * (window.innerHeight - 100);
+
+boton.style.position = "absolute";
+boton.style.left = x + "px";
+boton.style.top = y + "px";
+
+}
+
+</script>
+
+</body>
+</html>
